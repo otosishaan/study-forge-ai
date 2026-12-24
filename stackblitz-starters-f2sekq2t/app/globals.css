@@ -1,0 +1,289 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ========================================
+   STUDY FORGE AI — BRAND DESIGN SYSTEM
+======================================== */
+
+:root {
+  color-scheme: light;
+
+  --background: #F5F7FB;
+  --foreground: #101827;
+  --primary: #2878F0;
+  --primary-light: #62A5FF;
+  --navy: #101827;
+  --slate-navy: #1B2940;
+  --success: #19B58A;
+  --danger: #EF4444;
+
+  --card: #FFFFFF;
+  --muted: #64748B;
+  --muted-background: #EEF3FA;
+  --border: #DCE3EF;
+  --input-background: #FFFFFF;
+  --button-secondary-background: #FFFFFF;
+  --button-secondary-text: #1E293B;
+
+  --shadow-sm: 0 2px 8px rgba(16, 24, 39, 0.05);
+  --shadow-md: 0 8px 24px rgba(16, 24, 39, 0.08);
+  --shadow-lg: 0 16px 40px rgba(16, 24, 39, 0.12);
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+
+  --section-spacing: 80px;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --background: #0B1220;
+  --foreground: #E5EAF3;
+  --primary: #438BFF;
+  --primary-light: #79B0FF;
+  --navy: #F1F5F9;
+  --slate-navy: #17243A;
+  --success: #28C99A;
+  --danger: #F87171;
+
+  --card: #151F30;
+  --muted: #A0AEC0;
+  --muted-background: #1B2940;
+  --border: #2B3A50;
+  --input-background: #111C2D;
+  --button-secondary-background: #1B2940;
+  --button-secondary-text: #E5EAF3;
+
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.16);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.22);
+  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* ========================================
+   GLOBAL STYLES
+======================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--background);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family:
+    Inter,
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: var(--primary);
+  color: #FFFFFF;
+}
+
+/* ========================================
+   TYPOGRAPHY
+======================================== */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--navy);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+
+h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+
+h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+h3 {
+  font-size: 1.25rem;
+}
+
+h4 {
+  font-size: 1.1rem;
+}
+
+p {
+  color: var(--muted);
+}
+
+small {
+  font-size: 0.875rem;
+}
+
+/* ========================================
+   REUSABLE COMPONENTS
+======================================== */
+
+@layer components {
+
+  /* PRIMARY BUTTONS */
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-xl px-6 py-3 font-semibold text-white transition-all duration-200;
+    background: var(--primary);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background: var(--primary-light);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .btn-primary:active:not(:disabled) {
+    transform: translateY(0);
+  }
+
+  .btn-primary:disabled {
+    opacity: 0.6;
+  }
+
+  /* SECONDARY BUTTONS */
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center rounded-xl border px-6 py-3 font-semibold transition-all duration-200;
+    background: var(--button-secondary-background);
+    color: var(--button-secondary-text);
+    border-color: var(--border);
+  }
+
+  .btn-secondary:hover:not(:disabled) {
+    background: var(--muted-background);
+    border-color: var(--primary);
+  }
+
+  /* CARDS */
+
+  .sf-card {
+    @apply rounded-2xl border p-6 transition-all duration-200;
+    background: var(--card);
+    border-color: var(--border);
+    color: var(--foreground);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .sf-card:hover {
+    box-shadow: var(--shadow-md);
+  }
+
+  /* INPUTS */
+
+  .sf-input {
+    @apply w-full rounded-xl border px-4 py-3 outline-none transition-all duration-200;
+    background: var(--input-background);
+    border-color: var(--border);
+    color: var(--foreground);
+  }
+
+  .sf-input::placeholder {
+    color: var(--muted);
+  }
+
+  .sf-input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(40, 120, 240, 0.15);
+  }
+
+  /* CONTAINERS */
+
+  .sf-container {
+    @apply mx-auto w-full max-w-7xl px-6;
+  }
+
+  /* LABELS */
+
+  .sf-label {
+    @apply text-sm font-semibold;
+    color: var(--muted);
+  }
+}
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* ========================================
+   THEME TRANSITIONS
+======================================== */
+
+body,
+.sf-card,
+.sf-input,
+.btn-secondary,
+.btn-primary {
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    filter 0.2s ease;
+}
